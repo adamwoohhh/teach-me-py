@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python CSV 表格速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0005 · Python · CSV tables</p>
+        <h1>Python CSV 表格速查</h1>
+        <p class="lede">
+          CSV 是最常见的轻量表格格式。用 <code>csv.DictReader</code> 可以把每行读成字典。
+        </p>
+      </header>
+
+      <h2>核心模式</h2>
+      <pre><code>import csv
+from pathlib import Path
+
+with Path("scores.csv").open(newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    rows = list(reader)</code></pre>
+
+      <h2>排序模式</h2>
+      <pre><code>ranked = sorted(rows, key=lambda row: float(row["score"]), reverse=True)
+
+for index, row in enumerate(ranked, start=1):
+    print(f"{index}. {row['name']} - {float(row['score']):.1f}")</code></pre>
+
+      <h2>常用操作</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>目标</th>
+            <th>代码</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>读成字典行</td>
+            <td><code>csv.DictReader(file)</code></td>
+          </tr>
+          <tr>
+            <td>字符串转小数</td>
+            <td><code>float(row["score"])</code></td>
+          </tr>
+          <tr>
+            <td>从高到低排序</td>
+            <td><code>sorted(rows, key=..., reverse=True)</code></td>
+          </tr>
+          <tr>
+            <td>取前 N 个</td>
+            <td><code>rows[:top]</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        CSV 读出来的每个字段默认都是字符串。做数字比较前，必须先转成 <code>int</code> 或 <code>float</code>。
+      </div>
+    </main>
+  </body>
+</html>

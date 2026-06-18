@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 模块与小项目速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0007 · Python · modules and projects</p>
+        <h1>Python 模块与小项目速查</h1>
+        <p class="lede">
+          小项目比单文件多一个关键能力：把可复用逻辑放进模块，把命令行入口放进 <code>__main__.py</code>。
+        </p>
+      </header>
+
+      <h2>最小项目结构</h2>
+      <pre><code>note_search/
+  __init__.py
+  __main__.py
+  search.py
+notes/
+  python.md
+  cli.md
+README.md</code></pre>
+
+      <h2>职责分配</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>文件</th>
+            <th>职责</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>search.py</code></td>
+            <td>查找 Markdown 文件、读取文本、匹配关键词、构造结果。</td>
+          </tr>
+          <tr>
+            <td><code>__main__.py</code></td>
+            <td>读取命令行参数，调用 <code>search.py</code>，打印报告。</td>
+          </tr>
+          <tr>
+            <td><code>__init__.py</code></td>
+            <td>让目录成为 Python 包；本课可以保持为空。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>运行方式</h2>
+      <pre><code>python -m note_search ./notes python</code></pre>
+
+      <p>
+        <code>python -m note_search</code> 会运行 <code>note_search/__main__.py</code>。
+        这比直接运行某个文件更接近真实项目的入口形态。
+      </p>
+
+      <div class="callout">
+        经验规则：业务逻辑放在普通模块里，命令行读取和打印放在入口文件里。
+      </div>
+    </main>
+  </body>
+</html>

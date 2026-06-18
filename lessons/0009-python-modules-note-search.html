@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 09: 模块化小项目</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0009 · Python · 60-90 minutes</p>
+        <h1>模块化小项目</h1>
+        <p class="lede">
+          这节课交付一个 <code>note_search/</code> 小项目。它能在一组 Markdown 笔记里搜索关键词，
+          并输出匹配文件和匹配行。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>创建 Python 包目录。</li>
+            <li>用 <code>python -m package_name</code> 运行项目。</li>
+            <li>把搜索逻辑放进模块，把 CLI 放进 <code>__main__.py</code>。</li>
+            <li>写一个最小 README 说明如何运行。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/modules.html">Modules</a>
+            和
+            <a href="https://docs.python.org/3/library/__main__.html"><code>__main__</code></a>。
+            配合速查：
+            <a href="../reference/0007-python-modules-and-main.html">Python 模块与小项目速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>项目结构</h2>
+      <p>
+        在 <code>homework/0009-python-modules-note-search/</code> 下创建这个结构：
+      </p>
+
+      <pre><code>note_search/
+  __init__.py
+  __main__.py
+  search.py
+notes/
+  python.md
+  cli.md
+README.md</code></pre>
+
+      <h2>建议核心逻辑</h2>
+      <pre><code>from pathlib import Path
+
+
+def find_markdown_files(notes_dir):
+    return sorted(notes_dir.glob("*.md"))
+
+
+def search_file(path, keyword):
+    matches = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for line_number, line in enumerate(lines, start=1):
+        if keyword.lower() in line.lower():
+            matches.append({
+                "path": path,
+                "line_number": line_number,
+                "line": line.strip(),
+            })
+    return matches
+
+
+def search_notes(notes_dir, keyword):
+    results = []
+    for path in find_markdown_files(notes_dir):
+        results.extend(search_file(path, keyword))
+    return results
+</code></pre>
+
+      <h2>建议入口逻辑</h2>
+      <pre><code>from pathlib import Path
+from sys import argv
+
+from .search import search_notes
+
+
+def build_report(results):
+    if not results:
+        return "No matches found.\n"
+
+    lines = ["Search Results"]
+    for result in results:
+        path = result["path"]
+        line_number = result["line_number"]
+        line = result["line"]
+        lines.append(f"{path}:{line_number}: {line}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    notes_dir = Path(argv[1])
+    keyword = argv[2]
+    results = search_notes(notes_dir, keyword)
+    print(build_report(results), end="")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>创建 <code>note_search/__init__.py</code>。</li>
+        <li>创建 <code>note_search/search.py</code>，包含 <code>find_markdown_files()</code>、<code>search_file()</code>、<code>search_notes()</code>。</li>
+        <li>创建 <code>note_search/__main__.py</code>，负责读取参数和打印结果。</li>
+        <li>创建 <code>notes/</code>，至少放 3 个 <code>.md</code> 文件。</li>
+        <li>至少两个文件应包含关键词 <code>python</code>。</li>
+        <li>创建 <code>README.md</code>，写明运行命令。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0009-python-modules-note-search/</code> 小项目。
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>cd homework/0009-python-modules-note-search
+python -m note_search ./notes python
+python -m note_search ./notes missingword</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>搜索 <code>python</code> 时，第一行应是 <code>Search Results</code>。</li>
+        <li>每条结果应包含文件路径、行号和匹配行。</li>
+        <li>搜索应忽略大小写。</li>
+        <li>搜索不存在的词时，应输出 <code>No matches found.</code>。</li>
+        <li><code>search.py</code> 不应该读取 <code>argv</code> 或直接 <code>print()</code>。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，支持递归搜索子目录里的 Markdown 文件。提示：把 <code>glob("*.md")</code>
+        改成 <code>rglob("*.md")</code>。
+      </p>
+
+      <div class="callout">
+        完成后，把整个 <code>homework/0009-python-modules-note-search/</code> 交给我验收。
+        我会运行 <code>python -m note_search</code> 并检查模块职责。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0008-python-function-design-clean-report.html">Lesson 08</a>
+        · Reference:
+        <a href="../reference/0007-python-modules-and-main.html">模块与小项目速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 最终项目交付清单</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0010 · Python · final project</p>
+        <h1>Python 最终项目交付清单</h1>
+        <p class="lede">
+          最终项目不追求复杂功能，而追求完整交付：可运行、可测试、可解释、职责清晰。
+        </p>
+      </header>
+
+      <h2>推荐结构</h2>
+      <pre><code>weekly_report/
+  __init__.py
+  __main__.py
+  loader.py
+  summary.py
+  render.py
+data/
+  tasks.csv
+  expenses.json
+tests/
+  test_summary.py
+README.md</code></pre>
+
+      <h2>职责分配</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>职责</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>loader.py</code></td>
+            <td>读取 CSV 和 JSON，返回 Python 数据。</td>
+          </tr>
+          <tr>
+            <td><code>summary.py</code></td>
+            <td>计算任务统计、支出统计和总览数据。</td>
+          </tr>
+          <tr>
+            <td><code>render.py</code></td>
+            <td>把统计结果渲染成 Markdown。</td>
+          </tr>
+          <tr>
+            <td><code>__main__.py</code></td>
+            <td>解析命令行参数，串联读、算、写。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>验收原则</h2>
+      <ul class="checklist">
+        <li>命令能从项目根目录运行。</li>
+        <li>输出文件是 Markdown。</li>
+        <li>测试覆盖核心计算函数。</li>
+        <li>README 包含命令示例。</li>
+        <li>核心模块不直接读取命令行参数。</li>
+      </ul>
+    </main>
+  </body>
+</html>

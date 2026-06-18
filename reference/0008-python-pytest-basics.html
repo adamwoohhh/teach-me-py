@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python pytest 测试速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0008 · Python · pytest basics</p>
+        <h1>Python pytest 测试速查</h1>
+        <p class="lede">
+          测试是给代码写可执行的验收标准。pytest 会寻找以 <code>test_</code> 开头的测试文件和测试函数。
+        </p>
+      </header>
+
+      <h2>最小测试</h2>
+      <pre><code>def add(a, b):
+    return a + b
+
+
+def test_adds_two_numbers():
+    assert add(2, 3) == 5</code></pre>
+
+      <h2>目录结构</h2>
+      <pre><code>note_search/
+  __init__.py
+  __main__.py
+  search.py
+tests/
+  test_search.py</code></pre>
+
+      <h2>临时文件</h2>
+      <p>
+        <code>tmp_path</code> 是 pytest 提供的临时目录。用它创建测试数据，测试结束后不用手动清理。
+      </p>
+
+      <pre><code>def test_finds_markdown_files(tmp_path):
+    notes_dir = tmp_path / "notes"
+    notes_dir.mkdir()
+    (notes_dir / "python.md").write_text("# Python\n", encoding="utf-8")
+
+    files = find_markdown_files(notes_dir)
+
+    assert files == [notes_dir / "python.md"]</code></pre>
+
+      <h2>常用断言</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>目标</th>
+            <th>代码</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>相等</td>
+            <td><code>assert actual == expected</code></td>
+          </tr>
+          <tr>
+            <td>包含</td>
+            <td><code>assert "python" in line</code></td>
+          </tr>
+          <tr>
+            <td>长度</td>
+            <td><code>assert len(results) == 2</code></td>
+          </tr>
+          <tr>
+            <td>布尔值</td>
+            <td><code>assert results</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>运行</h2>
+      <pre><code>python -m pytest</code></pre>
+
+      <div class="callout">
+        先测核心逻辑，不急着测命令行入口。入口会在下一课用更完整的 CLI 设计处理。
+      </div>
+    </main>
+  </body>
+</html>

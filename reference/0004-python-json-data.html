@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python JSON 数据速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0004 · Python · JSON data</p>
+        <h1>Python JSON 数据速查</h1>
+        <p class="lede">
+          JSON 常用来保存结构化数据。读入 Python 后，JSON 对象通常变成字典，JSON 数组通常变成列表。
+        </p>
+      </header>
+
+      <h2>核心模式</h2>
+      <pre><code>import json
+from pathlib import Path
+
+text = Path("expenses.json").read_text(encoding="utf-8")
+records = json.loads(text)
+
+for record in records:
+    category = record["category"]
+    amount = float(record["amount"])</code></pre>
+
+      <h2>JSON 到 Python</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>JSON</th>
+            <th>Python</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>{"name": "tea"}</code></td>
+            <td><code>dict</code></td>
+          </tr>
+          <tr>
+            <td><code>[1, 2, 3]</code></td>
+            <td><code>list</code></td>
+          </tr>
+          <tr>
+            <td><code>"food"</code></td>
+            <td><code>str</code></td>
+          </tr>
+          <tr>
+            <td><code>12.5</code></td>
+            <td><code>int</code> 或 <code>float</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>汇总模式</h2>
+      <pre><code>totals = {}
+
+for record in records:
+    category = record["category"]
+    amount = float(record["amount"])
+    if category not in totals:
+        totals[category] = 0.0
+    totals[category] = totals[category] + amount</code></pre>
+
+      <div class="callout">
+        这节先假设 JSON 格式正确。重点是把“列表中的字典”读出来，并按类别聚合金额。
+      </div>
+    </main>
+  </body>
+</html>

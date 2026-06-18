@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 12: 最终项目</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0012 · Python · 90-150 minutes</p>
+        <h1>最终项目：自动化周报生成器</h1>
+        <p class="lede">
+          这节课交付一个 <code>weekly_report</code> 小项目。它从 <code>data/</code> 目录读取任务 CSV
+          和支出 JSON，生成一份 Markdown 周报，并配有 pytest 测试。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要整合</h2>
+          <ul class="checklist">
+            <li>CSV 读取与数字转换。</li>
+            <li>JSON 读取与分组汇总。</li>
+            <li>包结构与 <code>python -m</code> 入口。</li>
+            <li><code>argparse</code> 参数解析。</li>
+            <li>pytest 覆盖核心计算。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            复用前面速查：
+            <a href="../reference/0005-python-csv-tables.html">CSV 表格</a>、
+            <a href="../reference/0004-python-json-data.html">JSON 数据</a>、
+            <a href="../reference/0009-python-argparse-cli.html">argparse CLI</a>、
+            <a href="../reference/0008-python-pytest-basics.html">pytest 测试</a>。
+            最终交付参考：
+            <a href="../reference/0010-python-final-project-checklist.html">最终项目交付清单</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>项目结构</h2>
+      <pre><code>weekly_report/
+  __init__.py
+  __main__.py
+  loader.py
+  summary.py
+  render.py
+data/
+  tasks.csv
+  expenses.json
+tests/
+  test_summary.py
+README.md</code></pre>
+
+      <h2>输入数据</h2>
+      <p><code>data/tasks.csv</code> 至少包含这些列：</p>
+      <pre><code>title,status,hours
+Write parser,DONE,2.5
+Run tests,DONE,1
+Polish report,TODO,1.5</code></pre>
+
+      <p><code>data/expenses.json</code> 是支出记录数组：</p>
+      <pre><code>[
+  {"category": "tools", "description": "notebook", "amount": 8},
+  {"category": "food", "description": "lunch", "amount": 12.5}
+]</code></pre>
+
+      <h2>输出格式</h2>
+      <p>生成的 Markdown 至少包含这些 section：</p>
+      <pre><code># Weekly Report
+
+## Task Summary
+- Total tasks: 3
+- DONE: 2
+- TODO: 1
+- Total hours: 5.0
+
+## Expense Summary
+- food: $12.50
+- tools: $8.00
+- Total: $20.50</code></pre>
+
+      <h2>推荐模块</h2>
+      <pre><code># summary.py
+def summarize_tasks(tasks):
+    stats = {"total": 0, "done": 0, "todo": 0, "skip": 0, "hours": 0.0}
+    for task in tasks:
+        status = task["status"].strip().lower()
+        stats["total"] = stats["total"] + 1
+        stats["hours"] = stats["hours"] + float(task["hours"])
+        if status in stats:
+            stats[status] = stats[status] + 1
+    return stats
+
+
+def summarize_expenses(expenses):
+    totals = {}
+    for expense in expenses:
+        category = expense["category"].strip().lower()
+        amount = float(expense["amount"])
+        totals[category] = totals.get(category, 0.0) + amount
+    return totals</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>创建 <code>weekly_report/</code> 包和 <code>data/</code>、<code>tests/</code> 目录。</li>
+        <li>实现 <code>loader.py</code>：读取 <code>tasks.csv</code> 和 <code>expenses.json</code>。</li>
+        <li>实现 <code>summary.py</code>：统计任务数量、状态数量、小时数和支出分类汇总。</li>
+        <li>实现 <code>render.py</code>：把统计结果渲染成 Markdown。</li>
+        <li>实现 <code>__main__.py</code>：支持 <code>python -m weekly_report data/ report.md</code>。</li>
+        <li>写 <code>tests/test_summary.py</code>，至少 4 个测试，覆盖任务统计和支出汇总。</li>
+        <li>写 <code>README.md</code>，包含运行命令和测试命令。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0012-python-final-weekly-report/</code> 完整小项目。
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>cd homework/0012-python-final-weekly-report
+python -m weekly_report data/ report.md
+cat report.md
+python -m pytest</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li><code>report.md</code> 第一行应是 <code># Weekly Report</code>。</li>
+        <li>报告应包含 <code>## Task Summary</code> 和 <code>## Expense Summary</code>。</li>
+        <li>任务状态统计和总小时数应正确。</li>
+        <li>支出分类汇总和总金额应正确，金额保留两位小数。</li>
+        <li><code>python -m pytest</code> 应全部通过。</li>
+        <li>README 应包含运行命令和测试命令。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，支持 <code>--title "My Weekly Report"</code> 自定义报告标题。
+        这不是通过要求；先完成主路径。
+      </p>
+
+      <div class="callout">
+        完成后，把整个 <code>homework/0012-python-final-weekly-report/</code> 交给我验收。
+        我会运行生成命令、检查 Markdown、跑测试，并看模块职责是否清晰。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0011-python-argparse-note-search-cli.html">Lesson 11</a>
+        · Reference:
+        <a href="../reference/0010-python-final-project-checklist.html">最终项目交付清单</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

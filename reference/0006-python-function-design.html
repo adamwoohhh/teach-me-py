@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 函数设计速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0006 · Python · function design</p>
+        <h1>Python 函数设计速查</h1>
+        <p class="lede">
+          好函数让脚本更容易检查和修改。一个函数最好只做一件事：读、算、格式化、写，分开处理。
+        </p>
+      </header>
+
+      <h2>四类函数</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>职责</th>
+            <th>例子</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>读取输入</td>
+            <td><code>load_text(path)</code></td>
+          </tr>
+          <tr>
+            <td>清洗数据</td>
+            <td><code>normalize_line(line)</code></td>
+          </tr>
+          <tr>
+            <td>计算统计</td>
+            <td><code>analyze_lines(lines)</code></td>
+          </tr>
+          <tr>
+            <td>格式化输出</td>
+            <td><code>build_report(stats)</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>判断标准</h2>
+      <ul class="checklist">
+        <li>函数名能说清楚它做什么。</li>
+        <li>函数通过参数接收输入，不偷偷依赖命令行参数。</li>
+        <li>计算函数返回值，不直接 <code>print()</code>。</li>
+        <li><code>main()</code> 负责把步骤串起来。</li>
+      </ul>
+
+      <h2>推荐形状</h2>
+      <pre><code>def analyze_lines(lines):
+    stats = {"total": 0, "done": 0}
+    for line in lines:
+        stats["total"] = stats["total"] + 1
+        if line.startswith("DONE"):
+            stats["done"] = stats["done"] + 1
+    return stats
+
+
+def main():
+    text = load_text(input_path)
+    stats = analyze_lines(text.splitlines())
+    report = build_report(stats)
+    output_path.write_text(report, encoding="utf-8")</code></pre>
+
+      <div class="callout">
+        如果一个函数既读文件、又解析、又打印，通常就太大了。先拆成“读、算、格式化、写”。
+      </div>
+    </main>
+  </body>
+</html>

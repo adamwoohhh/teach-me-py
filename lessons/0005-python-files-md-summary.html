@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 05: 文件读写</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0005 · Python · 40-50 minutes</p>
+        <h1>文件读写</h1>
+        <p class="lede">
+          这节课交付一个 <code>md_summary.py</code>。它读取 Markdown 文件，统计标题、非空行和 TODO 项，
+          然后把摘要写入另一个文件。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>用 <code>Path</code> 表示文件路径。</li>
+            <li>用 <code>read_text()</code> 读取文本文件。</li>
+            <li>用 <code>splitlines()</code> 按行分析文本。</li>
+            <li>用 <code>write_text()</code> 写出结果文件。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方文档的
+            <a href="https://docs.python.org/3/library/pathlib.html">pathlib</a>
+            中 <code>Path.read_text()</code> 与 <code>Path.write_text()</code>。
+            配合速查：
+            <a href="../reference/0003-python-files-and-paths.html">Python 文件与路径速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>最小知识</h2>
+      <p>
+        命令行传进来的路径是字符串。实际读写文件前，把它交给 <code>Path</code>。
+        读文件得到一个大字符串；分析行时，用 <code>splitlines()</code>。
+      </p>
+
+      <pre><code>from pathlib import Path
+
+path = Path("notes.md")
+text = path.read_text(encoding="utf-8")
+lines = text.splitlines()</code></pre>
+
+      <p>
+        写文件时，最好也明确 <code>encoding="utf-8"</code>。这样你的脚本在不同机器上更稳定。
+      </p>
+
+      <h2>建议结构</h2>
+      <pre><code>from pathlib import Path
+from sys import argv
+
+
+def analyze_markdown(text):
+    lines = text.splitlines()
+    headings = []
+    todo_count = 0
+    non_empty_count = 0
+
+    for line in lines:
+        stripped = line.strip()
+        if stripped:
+            non_empty_count = non_empty_count + 1
+        if stripped.startswith("#"):
+            headings.append(stripped)
+        if "TODO" in stripped:
+            todo_count = todo_count + 1
+
+    return {
+        "headings": headings,
+        "todo_count": todo_count,
+        "non_empty_count": non_empty_count,
+    }
+
+
+def build_summary(stats):
+    lines = [
+        "Markdown Summary",
+        f"Headings: {len(stats['headings'])}",
+        f"TODOs: {stats['todo_count']}",
+        f"Non-empty lines: {stats['non_empty_count']}",
+    ]
+    for heading in stats["headings"]:
+        lines.append(f"- {heading}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    input_path = Path(argv[1])
+    output_path = Path(argv[2])
+    text = input_path.read_text(encoding="utf-8")
+    stats = analyze_markdown(text)
+    output_path.write_text(build_summary(stats), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0005-python-files-md-summary/</code> 创建 <code>md_summary.py</code>。</li>
+        <li>创建一个 <code>sample.md</code>，里面至少有 2 个标题和 2 行 TODO。</li>
+        <li>写 <code>analyze_markdown(text)</code>，返回统计字典。</li>
+        <li>写 <code>build_summary(stats)</code>，返回多行摘要文本。</li>
+        <li><code>main()</code> 接收输入路径和输出路径，把摘要写入输出文件。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0005-python-files-md-summary/md_summary.py</code>
+        和 <code>homework/0005-python-files-md-summary/sample.md</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0005-python-files-md-summary/md_summary.py homework/0005-python-files-md-summary/sample.md homework/0005-python-files-md-summary/summary.txt
+cat homework/0005-python-files-md-summary/summary.txt</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>运行脚本后，应创建或覆盖 <code>summary.txt</code>。</li>
+        <li>摘要第一行应是 <code>Markdown Summary</code>。</li>
+        <li>摘要应包含 <code>Headings: 2</code> 或更大的实际标题数。</li>
+        <li>摘要应包含 <code>TODOs: 2</code> 或更大的实际 TODO 数。</li>
+        <li>摘要应列出每个标题，例如 <code>- # Project Notes</code>。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，可以让标题列表只包含一级和二级标题：<code># </code> 与 <code>## </code>。
+        但不要引入第三方 Markdown 解析库。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>md_summary.py</code> 和 <code>sample.md</code> 发我验收。我会运行脚本并检查输出文件。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0004-python-dicts-word-count.html">Lesson 04</a>
+        · Reference:
+        <a href="../reference/0003-python-files-and-paths.html">文件与路径速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

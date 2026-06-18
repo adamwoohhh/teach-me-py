@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 02: 条件分支与边界判断</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0002 · Python · 25-35 minutes</p>
+        <h1>条件分支与边界判断</h1>
+        <p class="lede">
+          这节课交付一个 <code>status_checker.py</code>。它接收一个分数，输出等级和行动建议。
+          重点不是“会写 if”，而是能把边界规则写清楚。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>把命令行字符串转换成整数。</li>
+            <li>用 <code>if / elif / else</code> 表达互斥规则。</li>
+            <li>先处理非法输入，再处理正常分支。</li>
+            <li>让函数返回结果，不在函数里到处 <code>print()</code>。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/controlflow.html#if-statements">if Statements</a>
+            和
+            <a href="https://docs.python.org/3/tutorial/introduction.html#numbers">Numbers</a>。
+            只需要关注比较运算和数字转换。
+          </p>
+        </div>
+      </section>
+
+      <h2>最小知识</h2>
+      <p>
+        命令行传进来的值都是字符串。即使你输入 <code>87</code>，Python 看到的也是
+        <code>"87"</code>。要比较大小，先用 <code>int()</code> 转成整数。
+      </p>
+
+      <pre><code>score = int("87")
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"
+</code></pre>
+
+      <p>
+        分支顺序很重要。先判断 <code>score &gt; 100</code> 和 <code>score &lt; 0</code>
+        这种非法边界，再判断 A/B/C/D/F 这种正常等级。
+      </p>
+
+      <h2>建议结构</h2>
+      <pre><code>from sys import argv
+
+
+def describe_score(score):
+    if score &lt; 0 or score &gt; 100:
+        return "Invalid score. Use 0-100."
+    if score &gt;= 90:
+        return f"Score {score}: A. Keep stretching."
+    if score &gt;= 80:
+        return f"Score {score}: B. Practice edge cases."
+    if score &gt;= 70:
+        return f"Score {score}: C. Review weak spots."
+    if score &gt;= 60:
+        return f"Score {score}: D. Repeat the basics."
+    return f"Score {score}: F. Ask for help and retry."
+
+
+def main():
+    score = int(argv[1])
+    print(describe_score(score))
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0002-python-conditions-status-checker/</code> 创建 <code>status_checker.py</code>。</li>
+        <li>写一个 <code>describe_score(score)</code> 函数。</li>
+        <li>支持 5 个等级：A、B、C、D、F。</li>
+        <li>分数小于 0 或大于 100 时，输出非法输入提示。</li>
+        <li>正常分数输出必须包含原始分数、等级和一句建议。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0002-python-conditions-status-checker/status_checker.py</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0002-python-conditions-status-checker/status_checker.py 95
+python homework/0002-python-conditions-status-checker/status_checker.py 87
+python homework/0002-python-conditions-status-checker/status_checker.py 72
+python homework/0002-python-conditions-status-checker/status_checker.py 60
+python homework/0002-python-conditions-status-checker/status_checker.py 12
+python homework/0002-python-conditions-status-checker/status_checker.py 101</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li><code>95</code> 应该是 A。</li>
+        <li><code>87</code> 应该是 B。</li>
+        <li><code>72</code> 应该是 C。</li>
+        <li><code>60</code> 应该是 D。</li>
+        <li><code>12</code> 应该是 F。</li>
+        <li><code>101</code> 应该提示非法输入。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        运行 <code>python homework/0002-python-conditions-status-checker/status_checker.py abc</code>。
+        你会看到 <code>ValueError</code>。这次只要读懂它：它说明 <code>int()</code>
+        不能把非数字文本转成整数。后面会专门处理异常。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>status_checker.py</code> 发我验收。我会重点看边界顺序、函数边界和输出是否可检查。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0001-python-kickoff-single-file-cli.html">Lesson 01</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

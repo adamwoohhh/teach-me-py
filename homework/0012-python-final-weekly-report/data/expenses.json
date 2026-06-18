@@ -1,0 +1,27 @@
+[
+  {
+    "category": "tools",
+    "description": "Notebook",
+    "amount": 8
+  },
+  {
+    "category": "food",
+    "description": "Lunch",
+    "amount": 12.5
+  },
+  {
+    "category": "tools",
+    "description": "Terminal theme",
+    "amount": "6.50"
+  },
+  {
+    "category": "learning",
+    "description": "Python reference",
+    "amount": 18
+  },
+  {
+    "category": "food",
+    "description": "Coffee",
+    "amount": 4.25
+  }
+]

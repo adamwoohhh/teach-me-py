@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 10: 给小项目加测试</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0010 · Python · 60-90 minutes</p>
+        <h1>给小项目加测试</h1>
+        <p class="lede">
+          这节课给 Lesson 09 的 <code>note_search</code> 项目加 <code>tests/</code>。
+          目标是让搜索逻辑有可重复运行的验收标准。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>创建 <code>tests/test_search.py</code>。</li>
+            <li>用 <code>assert</code> 检查返回值。</li>
+            <li>用 <code>tmp_path</code> 创建临时 Markdown 文件。</li>
+            <li>用 <code>python -m pytest</code> 运行测试。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 pytest 官方文档的
+            <a href="https://docs.pytest.org/en/stable/getting-started.html">Get Started</a>
+            和
+            <a href="https://docs.pytest.org/en/stable/how-to/tmp_path.html">tmp_path</a>。
+            配合速查：
+            <a href="../reference/0008-python-pytest-basics.html">Python pytest 测试速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>项目结构</h2>
+      <p>
+        可以复制 Lesson 09 的项目，也可以直接在 Lesson 09 项目上继续。最终结构应包含：
+      </p>
+
+      <pre><code>note_search/
+  __init__.py
+  __main__.py
+  search.py
+notes/
+  python.md
+  cli.md
+  project.md
+tests/
+  test_search.py
+README.md</code></pre>
+
+      <h2>建议测试</h2>
+      <pre><code>from note_search.search import find_markdown_files, search_file, search_notes
+
+
+def test_find_markdown_files_ignores_non_markdown(tmp_path):
+    notes_dir = tmp_path / "notes"
+    notes_dir.mkdir()
+    (notes_dir / "python.md").write_text("# Python\n", encoding="utf-8")
+    (notes_dir / "draft.txt").write_text("ignore me\n", encoding="utf-8")
+
+    files = find_markdown_files(notes_dir)
+
+    assert files == [notes_dir / "python.md"]
+
+
+def test_search_file_finds_keyword_case_insensitively(tmp_path):
+    note = tmp_path / "python.md"
+    note.write_text("Python tools\nplain line\n", encoding="utf-8")
+
+    results = search_file(note, "python")
+
+    assert len(results) == 1
+    assert results[0]["line_number"] == 1
+    assert results[0]["line"] == "Python tools"
+
+
+def test_search_notes_returns_empty_list_for_missing_keyword(tmp_path):
+    notes_dir = tmp_path / "notes"
+    notes_dir.mkdir()
+    (notes_dir / "cli.md").write_text("Command line notes\n", encoding="utf-8")
+
+    results = search_notes(notes_dir, "missingword")
+
+    assert results == []</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在项目根目录创建 <code>tests/test_search.py</code>。</li>
+        <li>至少写 4 个测试。</li>
+        <li>必须测试：只找 <code>.md</code> 文件。</li>
+        <li>必须测试：搜索大小写不敏感。</li>
+        <li>必须测试：匹配结果包含路径、行号和行内容。</li>
+        <li>必须测试：搜索不到时返回空列表。</li>
+        <li>运行 <code>python -m pytest</code>，确保全部通过。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong>带 <code>tests/</code> 目录的 <code>note_search</code> 小项目。
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>cd homework/0010-python-pytest-note-search-tests
+python -m pytest</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li><code>tests/test_search.py</code> 存在。</li>
+        <li>至少 4 个 <code>test_</code> 函数。</li>
+        <li>测试使用 <code>tmp_path</code> 创建临时数据。</li>
+        <li>测试直接调用 <code>note_search.search</code> 里的函数。</li>
+        <li><code>python -m pytest</code> 应全部通过。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        加一个失败后很容易读懂的测试：断言第一条结果的 <code>path</code>、<code>line_number</code>
+        和 <code>line</code> 都精确匹配。不要只检查 <code>len(results)</code>。
+      </p>
+
+      <div class="callout">
+        完成后，把整个 <code>homework/0010-python-pytest-note-search-tests/</code> 交给我验收。
+        我会运行测试，并检查测试是否真的覆盖核心搜索逻辑。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0009-python-modules-note-search.html">Lesson 09</a>
+        · Reference:
+        <a href="../reference/0008-python-pytest-basics.html">pytest 测试速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

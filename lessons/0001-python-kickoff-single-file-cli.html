@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 01: 写出第一个可运行 CLI</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0001 · Python · 20-30 minutes</p>
+        <h1>写出第一个可运行 CLI</h1>
+        <p class="lede">
+          目标不是“认识 Python”，而是交付一个别人可以从命令行运行的单文件脚本：
+          <code>hello_cli.py</code>。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>从命令行读取参数。</li>
+            <li>把逻辑放进函数。</li>
+            <li>用 <code>main()</code> 作为脚本入口。</li>
+            <li>运行并检查一个 `.py` 文件。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            先读 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/introduction.html">An Informal Introduction to Python</a>
+            和
+            <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Defining Functions</a>。
+            不需要全读，重点看字符串、列表和函数。
+          </p>
+        </div>
+      </section>
+
+      <h2>最小知识</h2>
+      <p>
+        Python 文件从上到下执行。我们把可复用逻辑写成函数，把“如何从命令行启动”放进
+        <code>main()</code>。这会让脚本更容易测试、修改和迁移到项目里。
+      </p>
+
+      <pre><code>from sys import argv
+
+
+def build_message(name, goal):
+    return f"Hello, {name}. Today you are practicing Python for {goal}."
+
+
+def main():
+    name = argv[1]
+    goal = argv[2]
+    print(build_message(name, goal))
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>创建 <code>hello_cli.py</code>。</li>
+        <li>复制上面的结构，但自己改写输出句子。</li>
+        <li>让脚本接收两个参数：名字和学习目标。</li>
+        <li>输出必须包含名字、目标，以及一句行动提醒。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>hello_cli.py</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python hello_cli.py Ada automation</code></pre>
+
+      <p>你应该看到一行包含 <code>Ada</code> 和 <code>automation</code> 的文本。</p>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你运行 <code>python hello_cli.py Ada</code>，脚本会因为参数不够而报错。
+        先不用解决它，但请把错误信息读一遍。下一节会开始处理输入边界。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>hello_cli.py</code> 给我。我可以检查命名、结构、错误信息和是否适合进入下一课。
+        如果任何一步卡住，直接问我，不要硬背。
+      </div>
+
+      <p class="meta">
+        Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

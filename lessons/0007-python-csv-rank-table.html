@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 07: CSV 与排行表</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0007 · Python · 45-60 minutes</p>
+        <h1>CSV 与排行表</h1>
+        <p class="lede">
+          这节课交付一个 <code>rank_table.py</code>。它读取 CSV 文件，根据分数字段从高到低排序，
+          输出 Top N 排行表。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>用 <code>csv.DictReader</code> 读取表格行。</li>
+            <li>把 CSV 字段从字符串转换成数字。</li>
+            <li>用 <code>sorted(..., key=..., reverse=True)</code> 排序。</li>
+            <li>用简单的 <code>--top</code> 参数限制输出数量。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 标准库文档的
+            <a href="https://docs.python.org/3/library/csv.html">csv</a>
+            中 <code>csv.DictReader</code> 的部分。配合速查：
+            <a href="../reference/0005-python-csv-tables.html">Python CSV 表格速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>数据形状</h2>
+      <p>
+        输入文件是一个 CSV 表格，至少有 <code>name</code> 和 <code>score</code> 两列。
+        CSV 里的 <code>score</code> 看起来像数字，但读进来仍然是字符串。
+      </p>
+
+      <pre><code>name,score
+Ada,98.5
+Grace,91
+Linus,84.5</code></pre>
+
+      <h2>建议结构</h2>
+      <pre><code>import csv
+from pathlib import Path
+from sys import argv
+
+
+def load_rows(path):
+    with path.open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def rank_rows(rows):
+    return sorted(rows, key=lambda row: float(row["score"]), reverse=True)
+
+
+def build_report(rows, top):
+    if not rows:
+        return "No rows provided.\n"
+
+    lines = ["Rank Table"]
+    for index, row in enumerate(rows[:top], start=1):
+        name = row["name"]
+        score = float(row["score"])
+        lines.append(f"{index}. {name} - {score:.1f}")
+    return "\n".join(lines) + "\n"
+
+
+def parse_top(args):
+    if "--top" not in args:
+        return 5
+    index = args.index("--top")
+    return int(args[index + 1])
+
+
+def main():
+    input_path = Path(argv[1])
+    top = parse_top(argv[2:])
+    rows = load_rows(input_path)
+    ranked_rows = rank_rows(rows)
+    print(build_report(ranked_rows, top), end="")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0007-python-csv-rank-table/</code> 创建 <code>rank_table.py</code>。</li>
+        <li>创建一个 <code>scores.csv</code>，至少包含 6 行数据。</li>
+        <li>写 <code>load_rows(path)</code>，返回字典行列表。</li>
+        <li>写 <code>rank_rows(rows)</code>，按 <code>score</code> 从高到低排序。</li>
+        <li>写 <code>build_report(rows, top)</code>，输出 Top N。</li>
+        <li>支持 <code>--top 3</code>，没有传时默认输出 5 行。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0007-python-csv-rank-table/rank_table.py</code>
+        和 <code>homework/0007-python-csv-rank-table/scores.csv</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0007-python-csv-rank-table/rank_table.py homework/0007-python-csv-rank-table/scores.csv --top 3
+python homework/0007-python-csv-rank-table/rank_table.py homework/0007-python-csv-rank-table/scores.csv</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>输出第一行应是 <code>Rank Table</code>。</li>
+        <li><code>--top 3</code> 时应只输出 3 条排名。</li>
+        <li>没有 <code>--top</code> 时默认输出 5 条排名。</li>
+        <li>排名应按 <code>score</code> 从高到低。</li>
+        <li>分数应格式化成 1 位小数，例如 <code>98.5</code> 或 <code>91.0</code>。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，可以在同分时按名字字母顺序排序。提示：排序键可以返回元组。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>rank_table.py</code> 和 <code>scores.csv</code> 发我验收。
+        我会检查 CSV 读取、数字排序、Top N 和输出格式。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0006-python-json-expense-report.html">Lesson 06</a>
+        · Reference:
+        <a href="../reference/0005-python-csv-tables.html">CSV 表格速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

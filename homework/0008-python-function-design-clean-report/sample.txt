@@ -1,0 +1,10 @@
+TODO: write parser
+
+DONE: read csv docs
+  TODO: run checks
+
+SKIP: polish terminal colors
+DONE: create sample data
+
+NOTE: ask for review
+

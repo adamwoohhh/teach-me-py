@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 11: 做一个真正好用的 CLI</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0011 · Python · 60-90 minutes</p>
+        <h1>做一个真正好用的 CLI</h1>
+        <p class="lede">
+          这节课升级 <code>note_search</code>。它继续搜索 Markdown 笔记，但命令行入口改用
+          <code>argparse</code>，并支持 <code>--limit</code> 和 <code>--json</code>。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>用 <code>argparse.ArgumentParser</code> 替代手写 <code>argv</code> 解析。</li>
+            <li>创建自动帮助信息。</li>
+            <li>支持 <code>--limit 3</code> 限制输出数量。</li>
+            <li>支持 <code>--json</code> 输出结构化结果。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方文档的
+            <a href="https://docs.python.org/3/library/argparse.html">argparse</a>
+            中 <code>ArgumentParser</code> 和 <code>add_argument()</code>。
+            配合速查：
+            <a href="../reference/0009-python-argparse-cli.html">Python argparse CLI 速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>目标命令</h2>
+      <pre><code>python -m note_search ./notes python --limit 3
+python -m note_search ./notes python --json --limit 3
+python -m note_search --help</code></pre>
+
+      <h2>建议入口结构</h2>
+      <pre><code>import argparse
+import json
+from pathlib import Path
+
+from .search import search_notes
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Search Markdown notes.")
+    parser.add_argument("notes_dir")
+    parser.add_argument("keyword")
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--json", action="store_true")
+    return parser.parse_args(argv)
+
+
+def limit_results(results, limit):
+    return results[:limit]
+
+
+def build_text_report(results):
+    if not results:
+        return "No matches found.\n"
+
+    lines = ["Search Results"]
+    for result in results:
+        lines.append(f"{result['path']}:{result['line_number']}: {result['line']}")
+    return "\n".join(lines) + "\n"
+
+
+def build_json_report(results):
+    return json.dumps(results, indent=2) + "\n"
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    results = search_notes(Path(args.notes_dir), args.keyword)
+    limited_results = limit_results(results, args.limit)
+    if args.json:
+        print(build_json_report(limited_results), end="")
+    else:
+        print(build_text_report(limited_results), end="")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>创建或复制一个 <code>note_search</code> 项目到 <code>homework/0011-python-argparse-note-search-cli/</code>。</li>
+        <li>在 <code>note_search/__main__.py</code> 中使用 <code>argparse</code>。</li>
+        <li>保留 <code>note_search/search.py</code> 的核心搜索逻辑。</li>
+        <li>支持 <code>--limit</code>，默认值为 <code>5</code>。</li>
+        <li>支持 <code>--json</code>，输出 JSON 数组。</li>
+        <li>更新或创建测试，至少覆盖 <code>parse_args()</code>、<code>limit_results()</code> 和 JSON 输出。</li>
+        <li>更新 <code>README.md</code>，写明 3 条命令示例。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong>升级后的 <code>homework/0011-python-argparse-note-search-cli/note_search/</code> 项目。
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>cd homework/0011-python-argparse-note-search-cli
+python -m note_search --help
+python -m note_search ./notes python --limit 2
+python -m note_search ./notes python --json --limit 2
+python -m pytest</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li><code>--help</code> 应显示 <code>notes_dir</code>、<code>keyword</code>、<code>--limit</code> 和 <code>--json</code>。</li>
+        <li><code>--limit 2</code> 应最多输出 2 条匹配结果。</li>
+        <li><code>--json</code> 输出应能被 <code>json.loads()</code> 解析。</li>
+        <li><code>python -m pytest</code> 应全部通过。</li>
+        <li>核心搜索逻辑仍然不应该读取命令行参数或直接打印。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，给 <code>--limit</code> 加一个合理下限：小于 1 时输出清晰错误。
+        这可以留到验收通过之后再做。
+      </p>
+
+      <div class="callout">
+        完成后，把整个 <code>homework/0011-python-argparse-note-search-cli/</code> 交给我验收。
+        我会运行帮助命令、文本输出、JSON 输出和测试。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0010-python-pytest-note-search-tests.html">Lesson 10</a>
+        · Reference:
+        <a href="../reference/0009-python-argparse-cli.html">argparse CLI 速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

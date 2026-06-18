@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 04: 字典与计数</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0004 · Python · 35-45 minutes</p>
+        <h1>字典与计数</h1>
+        <p class="lede">
+          这节课交付一个 <code>word_count.py</code>。它接收一段文本，统计每个词出现了多少次。
+          新能力是：用字典保存“词 → 次数”的映射。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>用 <code>{}</code> 创建字典。</li>
+            <li>用 <code>word in counts</code> 判断键是否存在。</li>
+            <li>用 <code>counts[word] = counts[word] + 1</code> 更新计数。</li>
+            <li>用 <code>sorted(counts.items())</code> 稳定输出结果。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Dictionaries</a>
+            和
+            <a href="https://docs.python.org/3/tutorial/datastructures.html#looping-techniques">Looping Techniques</a>。
+            配合速查：
+            <a href="../reference/0002-python-dicts-and-counting.html">Python 字典与计数速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>最小知识</h2>
+      <p>
+        列表适合保存一串值，字典适合保存“一个键对应一个值”。词频统计里，键是词，值是次数。
+      </p>
+
+      <pre><code>counts = {}
+
+for word in ["python", "cli", "python"]:
+    if word not in counts:
+        counts[word] = 0
+    counts[word] = counts[word] + 1</code></pre>
+
+      <p>
+        上面的结果是 <code>{"python": 2, "cli": 1}</code>。这节先手写计数逻辑，暂时不用
+        <code>Counter</code>，因为手写能帮你真正理解字典。
+      </p>
+
+      <h2>建议结构</h2>
+      <pre><code>from sys import argv
+
+
+def normalize_word(word):
+    return word.lower().strip(".,!?;:")
+
+
+def count_words(words):
+    counts = {}
+    for raw_word in words:
+        word = normalize_word(raw_word)
+        if not word:
+            continue
+        if word not in counts:
+            counts[word] = 0
+        counts[word] = counts[word] + 1
+    return counts
+
+
+def build_report(counts):
+    if not counts:
+        return "No words provided."
+
+    lines = ["Word Count"]
+    for word, count in sorted(counts.items()):
+        lines.append(f"{word}: {count}")
+    return "\n".join(lines)
+
+
+def main():
+    words = argv[1:]
+    counts = count_words(words)
+    print(build_report(counts))
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0004-python-dicts-word-count/</code> 创建 <code>word_count.py</code>。</li>
+        <li>写一个 <code>normalize_word(word)</code> 函数，把词转成小写并去掉常见标点。</li>
+        <li>写一个 <code>count_words(words)</code> 函数，返回字典。</li>
+        <li>写一个 <code>build_report(counts)</code> 函数，返回多行文本。</li>
+        <li>没有词时，输出 <code>No words provided.</code>。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0004-python-dicts-word-count/word_count.py</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0004-python-dicts-word-count/word_count.py Python cli python CLI
+python homework/0004-python-dicts-word-count/word_count.py "Python," "python!" "tools"
+python homework/0004-python-dicts-word-count/word_count.py</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>第一条命令应把 <code>Python</code> 和 <code>python</code> 统计成同一个词。</li>
+        <li>第一条命令应输出 <code>cli: 2</code> 和 <code>python: 2</code>。</li>
+        <li>第二条命令应去掉逗号和感叹号。</li>
+        <li>第三条命令应输出 <code>No words provided.</code>。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        当前建议按单词字母顺序输出。如果你想挑战，可以按次数从高到低排序；
+        但如果次数相同，仍然要让输出顺序稳定。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>word_count.py</code> 发我验收。我会重点看字典计数、大小写归一化、标点处理和空输入。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0003-python-lists-loops-todo-report.html">Lesson 03</a>
+        · Reference:
+        <a href="../reference/0002-python-dicts-and-counting.html">字典与计数速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

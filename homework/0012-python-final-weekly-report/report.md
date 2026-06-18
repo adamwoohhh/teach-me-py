@@ -1,0 +1,12 @@
+# Weekly Report
+## Task Summary
+- Total: 6
+- Done: 3
+- Todo: 2
+- Skip: 1
+- Hours: 9.0
+## Expense Summary
+- Total: $49.25
+- Tools: $14.50
+- Food: $16.75
+- Learning: $18.00

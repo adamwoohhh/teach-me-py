@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 08: 函数设计与重构</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0008 · Python · 45-60 minutes</p>
+        <h1>函数设计与重构</h1>
+        <p class="lede">
+          这节课交付一个 <code>clean_report.py</code>。它读取任务文本，清洗空行，统计任务状态，
+          并输出一份整洁报告。重点是函数边界，不是新语法。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>把脚本拆成“读、清洗、统计、格式化、写”。</li>
+            <li>让计算函数返回值，而不是直接打印。</li>
+            <li>让 <code>main()</code> 只负责串联步骤。</li>
+            <li>用函数名表达意图。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            复习 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Defining Functions</a>。
+            配合速查：
+            <a href="../reference/0006-python-function-design.html">Python 函数设计速查</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>输入格式</h2>
+      <p>
+        输入文件每行是一条任务。支持三种状态前缀：<code>TODO:</code>、<code>DONE:</code>、<code>SKIP:</code>。
+        空行应该被忽略。
+      </p>
+
+      <pre><code>TODO: write parser
+DONE: read csv docs
+SKIP: polish colors
+TODO: run checks</code></pre>
+
+      <h2>建议结构</h2>
+      <pre><code>from pathlib import Path
+from sys import argv
+
+
+def load_lines(path):
+    text = path.read_text(encoding="utf-8")
+    return text.splitlines()
+
+
+def clean_lines(lines):
+    cleaned = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped:
+            cleaned.append(stripped)
+    return cleaned
+
+
+def analyze_tasks(lines):
+    stats = {"todo": 0, "done": 0, "skip": 0, "unknown": 0}
+    for line in lines:
+        if line.startswith("TODO:"):
+            stats["todo"] = stats["todo"] + 1
+        elif line.startswith("DONE:"):
+            stats["done"] = stats["done"] + 1
+        elif line.startswith("SKIP:"):
+            stats["skip"] = stats["skip"] + 1
+        else:
+            stats["unknown"] = stats["unknown"] + 1
+    return stats
+
+
+def build_report(stats):
+    total = stats["todo"] + stats["done"] + stats["skip"] + stats["unknown"]
+    lines = [
+        "Clean Report",
+        f"Total: {total}",
+        f"TODO: {stats['todo']}",
+        f"DONE: {stats['done']}",
+        f"SKIP: {stats['skip']}",
+        f"UNKNOWN: {stats['unknown']}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    input_path = Path(argv[1])
+    output_path = Path(argv[2])
+    raw_lines = load_lines(input_path)
+    cleaned_lines = clean_lines(raw_lines)
+    stats = analyze_tasks(cleaned_lines)
+    output_path.write_text(build_report(stats), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0008-python-function-design-clean-report/</code> 创建 <code>clean_report.py</code>。</li>
+        <li>创建 <code>sample.txt</code>，至少包含 2 条 TODO、2 条 DONE、1 条 SKIP、1 条未知格式和几个空行。</li>
+        <li>写 <code>load_lines(path)</code>，只负责读文件并返回行列表。</li>
+        <li>写 <code>clean_lines(lines)</code>，只负责去掉空行和首尾空白。</li>
+        <li>写 <code>analyze_tasks(lines)</code>，只负责统计状态。</li>
+        <li>写 <code>build_report(stats)</code>，只负责生成报告文本。</li>
+        <li><code>main()</code> 接收输入路径和输出路径，并写出报告文件。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0008-python-function-design-clean-report/clean_report.py</code>
+        和 <code>homework/0008-python-function-design-clean-report/sample.txt</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0008-python-function-design-clean-report/clean_report.py homework/0008-python-function-design-clean-report/sample.txt homework/0008-python-function-design-clean-report/report.txt
+cat homework/0008-python-function-design-clean-report/report.txt</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>报告第一行应是 <code>Clean Report</code>。</li>
+        <li>报告应包含 <code>Total:</code>、<code>TODO:</code>、<code>DONE:</code>、<code>SKIP:</code>、<code>UNKNOWN:</code>。</li>
+        <li>空行不应该计入 <code>Total</code>。</li>
+        <li>统计函数不应该读文件或写文件。</li>
+        <li><code>main()</code> 里可以调用函数，但不应该塞满统计细节。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        如果你想挑战，在报告最后加一行完成率：<code>Completion: 40.0%</code>。
+        公式是 <code>DONE / Total * 100</code>，保留 1 位小数。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>clean_report.py</code> 和 <code>sample.txt</code> 发我验收。
+        我会重点检查函数职责是否干净，而不只是输出是否正确。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0007-python-csv-rank-table.html">Lesson 07</a>
+        · Reference:
+        <a href="../reference/0006-python-function-design.html">函数设计速查</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>

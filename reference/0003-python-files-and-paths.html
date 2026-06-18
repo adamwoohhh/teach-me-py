@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 文件与路径速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0003 · Python · files and paths</p>
+        <h1>Python 文件与路径速查</h1>
+        <p class="lede">
+          文件脚本的基本流程是：把字符串路径变成 <code>Path</code>，读取文本，计算结果，再写出文本。
+        </p>
+      </header>
+
+      <h2>核心模式</h2>
+      <pre><code>from pathlib import Path
+
+input_path = Path("notes.md")
+text = input_path.read_text(encoding="utf-8")
+
+output_path = Path("summary.txt")
+output_path.write_text("Done\n", encoding="utf-8")</code></pre>
+
+      <h2>常用操作</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>目标</th>
+            <th>代码</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>字符串转路径</td>
+            <td><code>path = Path(argv[1])</code></td>
+          </tr>
+          <tr>
+            <td>读文本</td>
+            <td><code>text = path.read_text(encoding="utf-8")</code></td>
+          </tr>
+          <tr>
+            <td>写文本</td>
+            <td><code>path.write_text(text, encoding="utf-8")</code></td>
+          </tr>
+          <tr>
+            <td>按行处理</td>
+            <td><code>lines = text.splitlines()</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Markdown 摘要规则</h2>
+      <ul class="checklist">
+        <li>标题行：以 <code>#</code> 开头的行。</li>
+        <li>TODO 行：包含 <code>TODO</code> 的行。</li>
+        <li>非空行：<code>line.strip()</code> 后仍有内容的行。</li>
+      </ul>
+
+      <div class="callout">
+        这节先不处理文件不存在的异常。先把“读、算、写”的主路径练稳。
+      </div>
+    </main>
+  </body>
+</html>

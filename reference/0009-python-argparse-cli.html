@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python argparse CLI 速查</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0009 · Python · argparse CLI</p>
+        <h1>Python argparse CLI 速查</h1>
+        <p class="lede">
+          <code>argparse</code> 是 Python 标准库里的命令行参数解析器。它能生成帮助文本、解析参数、做类型转换。
+        </p>
+      </header>
+
+      <h2>核心模式</h2>
+      <pre><code>import argparse
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Search Markdown notes.")
+    parser.add_argument("notes_dir")
+    parser.add_argument("keyword")
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--json", action="store_true")
+    return parser.parse_args(argv)</code></pre>
+
+      <h2>参数类型</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>目标</th>
+            <th>代码</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>位置参数</td>
+            <td><code>parser.add_argument("keyword")</code></td>
+          </tr>
+          <tr>
+            <td>整数选项</td>
+            <td><code>parser.add_argument("--limit", type=int, default=5)</code></td>
+          </tr>
+          <tr>
+            <td>布尔开关</td>
+            <td><code>parser.add_argument("--json", action="store_true")</code></td>
+          </tr>
+          <tr>
+            <td>帮助文本</td>
+            <td><code>python -m note_search --help</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>可测试的解析函数</h2>
+      <p>
+        让 <code>parse_args()</code> 接收可选的 <code>argv</code> 参数，测试时可以直接传列表。
+      </p>
+
+      <pre><code>args = parse_args(["./notes", "python", "--limit", "3", "--json"])
+
+assert args.keyword == "python"
+assert args.limit == 3
+assert args.json is True</code></pre>
+
+      <div class="callout">
+        经验规则：<code>argparse</code> 负责把命令行文本变成结构化参数；业务逻辑仍然放在普通函数里。
+      </div>
+    </main>
+  </body>
+</html>

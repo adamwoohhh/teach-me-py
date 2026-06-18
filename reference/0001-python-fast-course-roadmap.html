@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>快速 Python 课程路线图</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0001 · Python · Deliverable-driven course</p>
+        <h1>快速 Python 课程路线图</h1>
+        <p class="lede">
+          这门课按“每节交付一个可运行成果”设计。每节课只教一个核心能力点，马上通过一个
+          <code>.py</code> 单文件或小项目验收，避免停留在“看懂了”的层面。
+        </p>
+        <p class="meta">
+          This is Phase 1. Continue with the
+          <a href="./0011-python-learning-roadmap.html">Python 学习总路线图</a>.
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>课程原则</h2>
+          <ul class="checklist">
+            <li>先能运行，再谈优雅。</li>
+            <li>每节课只增加一个新难点。</li>
+            <li>每三节课安排一次混合复练。</li>
+            <li>每个交付物必须有命令行验收方式。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            语法和标准库以
+            <a href="https://docs.python.org/3/tutorial/">Python 官方教程</a>
+            与
+            <a href="https://docs.python.org/3/library/">Python 标准库文档</a>
+            为准；代码风格参考
+            <a href="https://peps.python.org/pep-0008/">PEP 8</a>。
+          </p>
+        </div>
+      </section>
+
+      <h2>12 节快课</h2>
+
+      <section class="lesson" id="lesson-01">
+        <span class="tag">Lesson 01 · 单文件</span>
+        <h3><a href="../lessons/0001-python-kickoff-single-file-cli.html">写出第一个可运行 CLI</a></h3>
+        <p>学习变量、字符串、函数、入口函数和最小命令行运行方式。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>hello_cli.py</code>，运行后输出个性化问候和学习目标。</p>
+        <p><strong>验收：</strong><code>python hello_cli.py Ada automation</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-02">
+        <span class="tag">Lesson 02 · 单文件</span>
+        <h3><a href="../lessons/0002-python-conditions-status-checker.html">条件分支：做一个成绩/状态判定器</a></h3>
+        <p>学习 <code>if</code>、比较、布尔值和边界条件。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>status_checker.py</code>，输入分数或任务数，输出等级和建议。</p>
+        <p><strong>验收：</strong><code>python status_checker.py 87</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-03">
+        <span class="tag">Lesson 03 · 单文件</span>
+        <h3><a href="../lessons/0003-python-lists-loops-todo-report.html">循环与列表：做一个待办清单格式化器</a></h3>
+        <p>学习 <code>list</code>、<code>for</code>、索引、追加和字符串拼接。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>todo_report.py</code>，把多项任务输出成编号清单。</p>
+        <p><strong>验收：</strong><code>python todo_report.py "read docs" "write script" "run test"</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-04">
+        <span class="tag">Lesson 04 · 单文件</span>
+        <h3><a href="../lessons/0004-python-dicts-word-count.html">字典与计数：做一个词频统计器</a></h3>
+        <p>学习 <code>dict</code>、键值查找、计数和稳定排序输出。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>word_count.py</code>，统计命令行传入文本中的词频。</p>
+        <p><strong>验收：</strong><code>python word_count.py Python cli python CLI</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-05">
+        <span class="tag">Lesson 05 · 单文件</span>
+        <h3><a href="../lessons/0005-python-files-md-summary.html">文件读写：做一个 Markdown 摘要器</a></h3>
+        <p>学习 <code>pathlib</code>、文件读取、按行分析和输出文件。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>md_summary.py</code>，提取标题、段落数和 TODO 项。</p>
+        <p><strong>验收：</strong><code>python md_summary.py notes.md summary.txt</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-06">
+        <span class="tag">Lesson 06 · 单文件</span>
+        <h3><a href="../lessons/0006-python-json-expense-report.html">JSON 与数据清洗：做一个支出汇总器</a></h3>
+        <p>学习 <code>json</code>、列表字典组合、数据校验和格式化输出。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>expense_report.py</code>，读取 JSON 支出并按类别汇总。</p>
+        <p><strong>验收：</strong><code>python expense_report.py expenses.json</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-07">
+        <span class="tag">Lesson 07 · 单文件</span>
+        <h3><a href="../lessons/0007-python-csv-rank-table.html">CSV 与表格：做一个成绩/销售排行器</a></h3>
+        <p>学习 <code>csv</code>、类型转换、排序和输出表格。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>rank_table.py</code>，读取 CSV 后输出 Top N 排名。</p>
+        <p><strong>验收：</strong><code>python rank_table.py data.csv --top 5</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-08">
+        <span class="tag">Lesson 08 · 单文件</span>
+        <h3><a href="../lessons/0008-python-function-design-clean-report.html">函数设计：重构一个混乱脚本</a></h3>
+        <p>学习函数边界、返回值、纯函数和最小可读性规则。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>clean_report.py</code>，读取任务文本并输出状态统计报告。</p>
+        <p><strong>验收：</strong><code>python clean_report.py sample.txt report.txt</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-09">
+        <span class="tag">Lesson 09 · 小项目</span>
+        <h3><a href="../lessons/0009-python-modules-note-search.html">模块化：做一个个人知识库检索工具</a></h3>
+        <p>学习项目目录、模块导入、职责拆分和 README。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>note_search/</code> 项目，支持按关键词检索 Markdown 文件。</p>
+        <p><strong>验收：</strong><code>python -m note_search ./notes python</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-10">
+        <span class="tag">Lesson 10 · 小项目</span>
+        <h3><a href="../lessons/0010-python-pytest-note-search-tests.html">测试：给知识库检索工具加 pytest</a></h3>
+        <p>学习测试文件、断言、测试数据和失败信息。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>tests/</code> 目录，覆盖核心搜索逻辑。</p>
+        <p><strong>验收：</strong><code>pytest</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-11">
+        <span class="tag">Lesson 11 · 小项目</span>
+        <h3><a href="../lessons/0011-python-argparse-note-search-cli.html">命令行参数：把工具做成真正好用的 CLI</a></h3>
+        <p>学习 <code>argparse</code>、帮助文本、默认值和错误提示。</p>
+        <p class="deliverable"><strong>交付物：</strong>升级后的 <code>note_search/</code>，支持 <code>--json</code>、<code>--limit</code>。</p>
+        <p><strong>验收：</strong><code>python -m note_search ./notes python --json --limit 3</code></p>
+      </section>
+
+      <section class="lesson" id="lesson-12">
+        <span class="tag">Lesson 12 · 小项目</span>
+        <h3><a href="../lessons/0012-python-final-weekly-report.html">最终交付：自动化周报生成器</a></h3>
+        <p>综合使用文件、JSON/CSV、函数、模块、CLI、测试和 README。</p>
+        <p class="deliverable"><strong>交付物：</strong><code>weekly_report/</code>，从数据文件生成 Markdown 周报。</p>
+        <p><strong>验收：</strong><code>python -m weekly_report data/ report.md</code> 与 <code>pytest</code></p>
+      </section>
+
+      <h2>节奏建议</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>目标</th>
+            <th>建议节奏</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1-4</td>
+            <td>能写单文件脚本，掌握核心语法。</td>
+            <td>每天 1 节，每节 30-45 分钟。</td>
+          </tr>
+          <tr>
+            <td>5-8</td>
+            <td>能处理真实文件和结构化数据。</td>
+            <td>每节课后隔天复练一次旧题。</td>
+          </tr>
+          <tr>
+            <td>9-12</td>
+            <td>能交付小项目，并开始测试和命令行体验。</td>
+            <td>每节 60-90 分钟，保留重构时间。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Phase 1 已完成。</strong>
+        下一阶段见
+        <a href="./0011-python-learning-roadmap.html">Python 学习总路线图</a>：
+        从 Lesson 13 的错误处理开始，把 CLI 工具做得更可靠。
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 学习总路线图</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Reference 0011 · Python · multi-phase roadmap</p>
+        <h1>Python 学习总路线图</h1>
+        <p class="lede">
+          这是当前工作区的总地图。Phase 1 已完成：你已经能交付可运行、可测试的小型 CLI 项目。
+          接下来进入 Phase 2，把工具做得更稳、更像真实项目。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>当前能力</h2>
+          <ul class="checklist">
+            <li>能写单文件 CLI 脚本。</li>
+            <li>能处理文本、JSON、CSV 和 Markdown 输出。</li>
+            <li>能组织 Python 包并用 <code>python -m</code> 运行。</li>
+            <li>能使用 <code>argparse</code> 和 pytest。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>学习原则</h2>
+          <ul class="checklist">
+            <li>继续保持每课一个可验收交付物。</li>
+            <li>优先加固真实工具会遇到的问题。</li>
+            <li>每阶段结束都交付一个完整小项目。</li>
+          </ul>
+        </div>
+      </section>
+
+      <h2>Phase 1 · Python Foundations</h2>
+      <p>
+        状态：已完成。目标是从零到能交付可运行、可测试的小型 CLI 项目。
+        详细课程保留在
+        <a href="./0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>。
+      </p>
+
+      <section class="lesson">
+        <span class="tag">Lessons 01-12 · 已完成</span>
+        <h3>从单文件脚本到最终周报项目</h3>
+        <p>覆盖变量、分支、循环、字典、文件、JSON、CSV、模块化、pytest、argparse 和最终综合项目。</p>
+        <p class="deliverable"><strong>阶段交付物：</strong><code>weekly_report/</code> 自动化周报生成器。</p>
+      </section>
+
+      <h2>Phase 2 · Robust Python Tools</h2>
+      <p>
+        目标：让 CLI 工具面对错误输入、真实配置、调试需求和工程规范时仍然可靠。
+      </p>
+
+      <section class="lesson" id="lesson-13">
+        <span class="tag">Lesson 13 · 单文件/小项目</span>
+        <h3>错误处理：让 CLI 不再崩溃</h3>
+        <p>学习 <code>try / except</code>、文件不存在、JSON 格式错误、CSV 列缺失和用户友好错误。</p>
+        <p class="deliverable"><strong>交付物：</strong>给 <code>weekly_report</code> 或新 CLI 增加清晰错误处理。</p>
+      </section>
+
+      <section class="lesson" id="lesson-14">
+        <span class="tag">Lesson 14 · 小项目</span>
+        <h3>日志与调试：知道程序发生了什么</h3>
+        <p>学习 <code>logging</code>、日志级别、调试输出和安静模式。</p>
+        <p class="deliverable"><strong>交付物：</strong>支持 <code>--verbose</code> 的 CLI 工具。</p>
+      </section>
+
+      <section class="lesson" id="lesson-15">
+        <span class="tag">Lesson 15 · 小项目</span>
+        <h3>配置文件：用 TOML/JSON 控制工具行为</h3>
+        <p>学习读取配置、默认值、覆盖规则和配置校验。</p>
+        <p class="deliverable"><strong>交付物：</strong>可通过配置文件控制输入路径、输出格式和过滤规则的工具。</p>
+      </section>
+
+      <section class="lesson" id="lesson-16">
+        <span class="tag">Lesson 16 · 工程化</span>
+        <h3>工程化：pyproject、ruff 和格式化</h3>
+        <p>学习 <code>pyproject.toml</code>、代码格式、lint、导入排序和基础类型检查。</p>
+        <p class="deliverable"><strong>交付物：</strong>带工程配置和检查命令的 Python 项目。</p>
+      </section>
+
+      <section class="lesson" id="lesson-17">
+        <span class="tag">Lesson 17 · 测试进阶</span>
+        <h3>测试进阶：异常、参数化和 CLI 测试</h3>
+        <p>学习 <code>pytest.raises</code>、<code>pytest.mark.parametrize</code>、CLI 输出测试和边界测试。</p>
+        <p class="deliverable"><strong>交付物：</strong>覆盖错误路径和多个输入组合的测试套件。</p>
+      </section>
+
+      <section class="lesson" id="lesson-18">
+        <span class="tag">Lesson 18 · 阶段项目</span>
+        <h3>发布前整理：README、示例数据、验收脚本</h3>
+        <p>把前几课能力整合成一个可交给别人运行的小工具。</p>
+        <p class="deliverable"><strong>交付物：</strong>一个带 README、示例数据、测试和检查脚本的完整工具。</p>
+      </section>
+
+      <h2>Phase 3 · Applied Projects</h2>
+      <p>
+        目标：用更真实的项目巩固能力。主题可以根据你的实际需求调整。
+      </p>
+
+      <section class="lesson">
+        <span class="tag">Lessons 19-24 · 待定</span>
+        <h3>真实项目线</h3>
+        <p>候选项目：文件整理器、账单分析器、知识库检索增强版、自动周报升级版、个人数据转换工具。</p>
+        <p class="deliverable"><strong>阶段交付物：</strong>一个你会持续使用的 Python 工具。</p>
+      </section>
+
+      <div class="callout">
+        <strong>当前下一步：</strong>生成
+        <code>lessons/0013-python-cli-error-handling.html</code>
+        和 <code>homework/0013-python-cli-error-handling/</code>。
+      </div>
+    </main>
+  </body>
+</html>

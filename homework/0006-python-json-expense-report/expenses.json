@@ -1,0 +1,32 @@
+[
+    {
+        "date": "2026-06-01",
+        "category": "food",
+        "description": "lunch",
+        "amount": 12.5
+    },
+    {
+        "date": "2026-06-01",
+        "category": "food",
+        "description": "dinner",
+        "amount": 92.5
+    },
+    {
+        "date": "2026-06-01",
+        "category": "tools",
+        "description": "notebook",
+        "amount": 8
+    },
+    {
+        "date": "2026-06-01",
+        "category": "books",
+        "description": "notebook",
+        "amount": 19
+    },
+    {
+        "date": "2026-06-01",
+        "category": "tools",
+        "description": "fun",
+        "amount": 89
+    }
+]

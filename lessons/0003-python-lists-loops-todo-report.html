@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 03: 列表与循环</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="meta">Lesson 0003 · Python · 30-40 minutes</p>
+        <h1>列表与循环</h1>
+        <p class="lede">
+          这节课交付一个 <code>todo_report.py</code>。它接收多个任务，把它们格式化成一份编号待办清单。
+          新能力是：一次处理一组值。
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>你要学会</h2>
+          <ul class="checklist">
+            <li>用 <code>argv[1:]</code> 取出所有任务参数。</li>
+            <li>用 <code>for</code> 循环逐个处理列表元素。</li>
+            <li>用 <code>enumerate(..., start=1)</code> 生成编号。</li>
+            <li>把多行文本组装成一个返回值。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>主资源</h2>
+          <p>
+            读 Python 官方教程的
+            <a href="https://docs.python.org/3/tutorial/introduction.html#lists">Lists</a>
+            和
+            <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">for Statements</a>。
+            重点看切片、列表和循环。
+          </p>
+        </div>
+      </section>
+
+      <h2>最小知识</h2>
+      <p>
+        <code>argv</code> 是一个列表。<code>argv[0]</code> 是脚本路径，真正的用户输入从
+        <code>argv[1]</code> 开始。<code>argv[1:]</code> 表示“从第 1 个位置开始，一直到最后”。
+      </p>
+
+      <pre><code>from sys import argv
+
+tasks = argv[1:]
+
+for task in tasks:
+    print(task)
+</code></pre>
+
+      <p>
+        如果你需要编号，用 <code>enumerate()</code>。它每次给你两个值：编号和当前任务。
+      </p>
+
+      <pre><code>for number, task in enumerate(tasks, start=1):
+    print(f"{number}. {task}")</code></pre>
+
+      <h2>建议结构</h2>
+      <pre><code>from sys import argv
+
+
+def build_todo_report(tasks):
+    if not tasks:
+        return "No tasks provided."
+
+    lines = ["Todo Report"]
+    for number, task in enumerate(tasks, start=1):
+        lines.append(f"{number}. [ ] {task}")
+    return "\n".join(lines)
+
+
+def main():
+    tasks = argv[1:]
+    print(build_todo_report(tasks))
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+      <h2>练习</h2>
+      <ol class="checklist">
+        <li>在 <code>homework/0003-python-lists-loops-todo-report/</code> 创建 <code>todo_report.py</code>。</li>
+        <li>写一个 <code>build_todo_report(tasks)</code> 函数。</li>
+        <li>当没有任务时，输出 <code>No tasks provided.</code>。</li>
+        <li>当有任务时，第一行输出标题 <code>Todo Report</code>。</li>
+        <li>每个任务输出成 <code>1. [ ] task text</code> 这种格式。</li>
+      </ol>
+
+      <p class="deliverable">
+        <strong>交付物：</strong><code>homework/0003-python-lists-loops-todo-report/todo_report.py</code>
+      </p>
+
+      <h2>验收命令</h2>
+      <pre><code>python homework/0003-python-lists-loops-todo-report/todo_report.py "read docs" "write script" "run checks"
+python homework/0003-python-lists-loops-todo-report/todo_report.py</code></pre>
+
+      <h2>自检清单</h2>
+      <ul class="checklist">
+        <li>第一条命令应输出 4 行：标题加 3 个任务。</li>
+        <li>任务编号应从 1 开始，不是从 0 开始。</li>
+        <li>每个任务前应有 <code>[ ]</code>，表示未完成。</li>
+        <li>第二条命令应输出 <code>No tasks provided.</code>。</li>
+      </ul>
+
+      <h2>加一点难度</h2>
+      <p>
+        在 <code>build_todo_report()</code> 中加一行总结，例如
+        <code>Total: 3 tasks</code>。如果你加了总结，验收时我会检查数量是否准确。
+      </p>
+
+      <div class="callout">
+        完成后，把 <code>todo_report.py</code> 发我验收。我会重点看循环、编号、空输入和函数返回值。
+      </div>
+
+      <p class="meta">
+        Previous:
+        <a href="./0002-python-conditions-status-checker.html">Lesson 02</a>
+        · Course map:
+        <a href="../reference/0001-python-fast-course-roadmap.html">快速 Python 课程路线图</a>
+      </p>
+    </main>
+  </body>
+</html>
